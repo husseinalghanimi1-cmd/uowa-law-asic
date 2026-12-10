@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منصة وارث للشؤون العلمية | جامعة وارث الأنبياء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the university's own e-services desk — formal, calm, exact.
+   IDEA: UOWA letterhead (three emblems, tri-colour rule, gold underline) carried into a working back office.
+   COLOUR: navy #263240 ink/structure, gold #DB982D emphasis, red #E5022F alerts, blue #2E5BAC actions-info, grid paper #F1F2F6.
+   TYPE: Tajawal 800 headings / 500 body.  LAYOUT: public portal (letterhead + hero + sections); signed-in app shell (right sidebar, top bar with bell). */
+:root{--bg:#fff;--pn:#F1F2F6;--ln:#E2E4E9;--ink:#263240;--mut:#5a6573;--nv:#263240;--nv2:#1b2430;--gd:#DB982D;--rd:#E5022F;--bl:#2E5BAC;--ok:#1e7a3c;--okb:#e6f4ea;--wb:#fdf1dd;--wt:#8a5a00;--rb:#fde7ea;--ib:#e7eefb;--r:16px;--sh:0 1px 2px #26324014,0 6px 20px #26324012}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:500 15.5px/1.65 Tajawal,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{line-height:1.3;margin:0;font-weight:800}a{color:var(--bl)}button,input,select,textarea{font:inherit;font-size:15px;color:inherit}
+:focus-visible{outline:3px solid var(--gd);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+.hl{background:linear-gradient(transparent 62%,var(--gd) 62%)}
+.grid-bg{background:var(--pn);background-image:linear-gradient(30deg,var(--ln) 1px,transparent 1px),linear-gradient(120deg,var(--ln) 1px,transparent 1px);background-size:44px 44px}
+.wrap{max-width:1240px;margin:auto;padding:0 max(3vw,14px)}
+.bar{height:5px;background:linear-gradient(90deg,var(--gd) 0 33%,var(--rd) 33% 66%,var(--bl) 66%)}
+.lgs{display:flex;gap:8px}.lgs img{width:46px;height:46px;object-fit:contain;background:#fff;border-radius:50%;padding:3px;box-shadow:0 0 0 1px var(--ln)}
+/* buttons, chips */
+.btn{border:0;background:var(--nv);color:#fff;border-radius:22px;padding:8px 16px;min-height:42px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px;justify-content:center;transition:transform .12s,box-shadow .12s,background .12s;white-space:nowrap}
+.btn:hover{box-shadow:0 4px 14px #26324030;transform:translateY(-1px)}.btn:active{transform:none}
+.btn.g{background:var(--gd)}.btn.r{background:var(--rd)}.btn.b{background:var(--bl)}.btn.o{background:#fff;color:var(--nv);box-shadow:inset 0 0 0 1.5px var(--nv)}.btn.s{min-height:34px;padding:5px 12px;font-size:13.5px}.btn.ghost{background:transparent;color:var(--nv);box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.st{font-size:12px;font-weight:800;border-radius:12px;padding:2px 10px;white-space:nowrap;display:inline-block}
+.st.ok{background:var(--okb);color:var(--ok)}.st.w{background:var(--wb);color:var(--wt)}.st.r{background:var(--rb);color:var(--rd)}.st.i{background:var(--ib);color:var(--bl)}.st.n{background:var(--pn);color:var(--mut)}
+.demo{background:var(--wb);color:var(--wt);border-radius:10px;padding:1px 8px;font-size:11.5px;font-weight:800}
+.note{font-size:13px;color:var(--mut)}.empty{padding:26px;text-align:center;color:var(--mut);border:1.5px dashed var(--ln);border-radius:var(--r)}
+.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* ============ PORTAL ============ */
+#portal .ph{position:sticky;top:0;z-index:30;background:#fffffff2;backdrop-filter:blur(6px);border-bottom:1px solid var(--ln)}
+#portal .ph .wrap{display:flex;align-items:center;gap:14px;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.brand b{display:block;font-weight:800;font-size:15px;line-height:1.25}.brand small{color:var(--mut);font-size:12px}
+.pnav{display:flex;gap:2px;margin-inline-start:auto;overflow-x:auto}.pnav a{padding:8px 12px;border-radius:20px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14.5px;white-space:nowrap}.pnav a:hover{background:var(--pn)}
+.hero{padding:46px 0 34px}.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center}@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+.hero .k{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1.5px solid var(--ln);border-radius:20px;padding:3px 12px;font-weight:800;font-size:13px}
+.hero h1{font-size:clamp(30px,4.4vw,52px);margin:12px 0 10px}.hero p{font-size:17px;color:#3c4756;max-width:58ch;margin:0 0 18px}
+.hcards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hcard{border-radius:20px;padding:16px;color:#fff;min-height:118px;display:flex;flex-direction:column;justify-content:space-between}.hcard b{font-size:34px;line-height:1}.hcard span{font-weight:700}
+.sec{padding:34px 0;scroll-margin-top:80px}.sh{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px;flex-wrap:wrap}.sh h2{font-size:26px;padding-right:12px;border-right:6px solid var(--gd)}
+.news{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.ncard{border:1.5px solid var(--ln);border-radius:20px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:box-shadow .15s}.ncard:hover{box-shadow:var(--sh)}
+.ncard .top{height:8px;background:var(--gd)}.ncard:nth-child(3n+2) .top{background:var(--rd)}.ncard:nth-child(3n) .top{background:var(--bl)}
+.ncard .bd{padding:14px 16px;display:grid;gap:6px}.ncard h3{font-size:17px}.ncard p{margin:0;color:#3c4756;font-size:14.5px;white-space:pre-line}
+.faq details{border:1.5px solid var(--ln);border-radius:14px;padding:10px 14px;margin-bottom:8px;background:#fff}.faq summary{font-weight:800;cursor:pointer}
+.pf{background:var(--nv);color:#fff;margin-top:20px}.pf .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding-block:26px;font-size:14px}.pf h4{color:var(--gd);margin-bottom:6px}.pf a{color:#fff}
+/* ============ LOGIN ============ */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.lbox{background:#fff;border-radius:24px;box-shadow:0 10px 40px #26324022;max-width:460px;width:100%;overflow:hidden}
+.lbox .lh{padding:20px 24px;text-align:center}.lbox .lb{padding:0 24px 24px;display:grid;gap:12px}
+.inp{border:1.5px solid var(--ln);border-radius:12px;padding:10px 14px;min-height:46px;background:#fff;width:100%}.inp:focus{border-color:var(--bl);outline:none;box-shadow:0 0 0 3px #2e5bac22}
+.otp{display:flex;gap:8px;direction:ltr;justify-content:center}.otp input{width:46px;height:52px;text-align:center;font-size:22px;font-weight:800;border:1.5px solid var(--ln);border-radius:12px}
+.or{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--ln)}
+.gbtn{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ln)}
+.qk{display:flex;flex-wrap:wrap;gap:6px}.qk button{border:1.5px solid var(--ln);background:var(--pn);border-radius:16px;padding:3px 10px;font-size:12.5px;font-weight:700;cursor:pointer}
+/* ============ APP SHELL ============ */
+#app{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
+.side{background:var(--nv);color:#dfe3ea;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow:auto}
+.side .sb{padding:16px 16px 12px;display:flex;gap:10px;align-items:center;border-bottom:1px solid #ffffff1a}.side .sb img{width:44px;height:44px;background:#fff;border-radius:50%;padding:3px}
+.side .sb b{color:#fff;font-size:15px;line-height:1.25;display:block}.side .sb small{color:var(--gd);font-weight:700;font-size:12px}
+.side nav{padding:10px 10px;display:grid;gap:2px}.side .grp{font-size:11.5px;color:#9aa6b6;font-weight:800;padding:12px 10px 4px}
+.side a{display:flex;align-items:center;gap:10px;color:#dfe3ea;text-decoration:none;padding:9px 12px;border-radius:12px;font-weight:700;font-size:14.5px;transition:background .12s}
+.side a:hover{background:#ffffff14}.side a[aria-current=page]{background:#fff;color:var(--nv)}.side a[aria-current=page] .ic{color:var(--gd)}
+.side a .n{margin-inline-start:auto;background:var(--rd);color:#fff;border-radius:10px;font-size:11.5px;padding:0 7px;line-height:19px}
+.side .sf{margin-top:auto;padding:12px 16px;font-size:12px;color:#9aa6b6;border-top:1px solid #ffffff1a}
+.main{display:flex;flex-direction:column;min-height:100vh;background:#fafbfc}
+.topb{position:sticky;top:0;z-index:25;background:#fff;border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:10px;padding:10px 20px}
+.topb .srch{flex:1;max-width:460px;position:relative}.topb .srch input{width:100%;border:1.5px solid var(--ln);border-radius:22px;padding:8px 40px 8px 14px;min-height:42px;background:var(--pn)}.topb .srch .ic{position:absolute;right:12px;top:11px;color:var(--mut)}
+.sres{position:absolute;top:48px;right:0;left:0;background:#fff;border:1.5px solid var(--ln);border-radius:14px;box-shadow:var(--sh);max-height:360px;overflow:auto;display:none;z-index:40}.sres.on{display:block}.sres a{display:block;padding:8px 14px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--ln);font-size:14px}.sres a:hover{background:var(--pn)}
+.iconbtn{position:relative;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--ln);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--nv)}
+.iconbtn .n{position:absolute;top:-3px;left:-3px;background:var(--rd);color:#fff;border-radius:10px;font-size:11px;font-weight:800;padding:0 6px;line-height:18px;border:2px solid #fff}
+.user{display:flex;align-items:center;gap:8px;cursor:pointer;border:1.5px solid var(--ln);border-radius:24px;padding:3px 4px 3px 12px;background:#fff;position:relative}
+.av{width:34px;height:34px;border-radius:50%;background:var(--gd);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.user b{font-size:13.5px;display:block;line-height:1.2}.user small{font-size:11.5px;color:var(--mut);display:block;line-height:1.2}
+.menu{position:absolute;top:calc(100% + 8px);left:0;background:#fff;border:1.5px solid var(--ln);border-radius:16px;box-shadow:var(--sh);min-width:260px;display:none;z-index:45;overflow:hidden}.menu.on{display:block}
+.menu a,.menu button{display:flex;gap:10px;align-items:center;width:100%;text-align:right;padding:10px 14px;border:0;background:#fff;text-decoration:none;color:var(--ink);font-weight:700;cursor:pointer}.menu a:hover,.menu button:hover{background:var(--pn)}
+.npanel{position:absolute;top:calc(100% + 8px);left:0;width:min(380px,92vw);background:#fff;border:1.5px solid var(--ln);border-radius:16px;box-shadow:var(--sh);display:none;z-index:45}.npanel.on{display:block}
+.npanel .nh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--ln)}.npanel .nl{max-height:380px;overflow:auto}
+.ni{display:flex;gap:10px;padding:10px 14px;border-bottom:1px solid var(--ln);cursor:pointer;text-decoration:none;color:var(--ink)}.ni:hover{background:var(--pn)}.ni.u{background:#fffaf0}.ni .d{width:9px;height:9px;border-radius:50%;background:var(--gd);margin-top:7px;flex:none}.ni.r .d{background:transparent}
+.ni b{font-size:14px;display:block}.ni p{margin:0;font-size:13px;color:var(--mut)}
+.burger{display:none}
+.content{padding:22px 24px 40px;flex:1}
+.vh{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}.vh h2{font-size:24px}.vh .crumb{font-size:12.5px;color:var(--mut);font-weight:700}
+.view{display:none;animation:fade .2s ease}.view.on{display:block}@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(max-width:900px){#app{grid-template-columns:1fr}.side{position:fixed;inset:0 0 0 auto;width:280px;z-index:60;transform:translateX(100%);transition:transform .2s}.side.on{transform:none;box-shadow:-10px 0 30px #0004}.burger{display:grid}.topb{padding:8px 12px}.content{padding:16px 12px 30px}.user b,.user small{display:none}.user{padding:3px}}
+.scrim{position:fixed;inset:0;background:#0006;z-index:55;display:none}.scrim.on{display:block}
+/* cards, panels, tables */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{border:1.5px solid var(--ln);border-radius:var(--r);padding:14px 16px;background:#fff;display:flex;flex-direction:column;gap:6px}.card h3{font-size:16.5px}.card .m{font-size:13px;color:var(--mut)}
+.tag{align-self:flex-start;background:var(--pn);border-radius:12px;padding:1px 10px;font-size:12px;font-weight:800}
+.panel{border:1.5px solid var(--ln);border-radius:var(--r);padding:14px 16px;background:#fff}.panel h3{font-size:16.5px;margin-bottom:10px}.psub{font-size:12px;color:var(--mut);font-weight:700;margin:-6px 0 8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:1000px){.two,.three{grid-template-columns:1fr}}
+.mt{margin-top:14px}
+.tw{overflow-x:auto;border:1.5px solid var(--ln);border-radius:14px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}th{background:var(--nv);color:#fff;text-align:right;padding:9px 10px;white-space:nowrap;font-weight:700}td{padding:9px 10px;border-top:1px solid var(--ln);vertical-align:top}tbody tr:hover{background:#fafbfc}
+.flt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}.flt input,.flt select{min-height:42px;border:1.5px solid var(--ln);border-radius:12px;padding:6px 12px;background:#fff}.flt input[type=search]{flex:1 1 220px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px}
+.kpi{border-radius:var(--r);padding:12px 14px;color:#fff;font-weight:700;position:relative;overflow:hidden}.kpi b{display:block;font-size:30px;font-weight:800;line-height:1.15}.kpi::after{content:"";position:absolute;left:-18px;bottom:-18px;width:70px;height:70px;border-radius:50%;background:#ffffff1f}
+.k1{background:var(--gd)}.k2{background:var(--rd)}.k3{background:var(--bl)}.k4{background:var(--nv)}.k5{background:#3b4a5c}
+.hb{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;gap:8px;align-items:center;font-size:13.5px;margin:6px 0}.hb .t{height:14px;background:var(--pn);border-radius:8px;overflow:hidden}.hb .t i{display:block;height:100%;background:var(--bl);border-radius:8px;transition:width .5s}.hb .t i.g{background:var(--gd)}
+.svc{cursor:pointer;transition:box-shadow .15s,transform .15s}.svc:hover{box-shadow:var(--sh);transform:translateY(-2px)}
+.svc .si{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;flex:none}
+.flow{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12px}.flow span{background:var(--pn);border-radius:10px;padding:1px 8px;font-weight:700}.flow i{font-style:normal;color:var(--gd);font-weight:800}
+form.f{display:grid;gap:12px;max-width:860px}form.f label{font-weight:700;font-size:14px;display:grid;gap:4px}
+form.f input,form.f select,form.f textarea{border:1.5px solid var(--ln);border-radius:12px;padding:9px 12px;background:#fff;min-height:44px}form.f textarea{min-height:96px}form.f input:focus,form.f select:focus,form.f textarea:focus{border-color:var(--bl);outline:none;box-shadow:0 0 0 3px #2e5bac22}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.req::after{content:" *";color:var(--rd)}
+.up{border:1.5px dashed var(--bl);border-radius:12px;padding:10px 12px;background:#f7f9fe}.up .fl{font-size:12.5px;color:var(--mut)}
+fieldset{border:1.5px solid var(--ln);border-radius:14px;padding:10px 14px;display:grid;gap:10px}legend{font-weight:800;padding:0 6px}
+.chk{display:flex!important;gap:8px;align-items:center;grid-template-columns:none}.chk input{width:20px;height:20px;min-height:auto!important}
+.sw{position:relative;display:inline-block;width:42px;height:24px;flex:none}.sw input{opacity:0;width:0;height:0}.sw span{position:absolute;inset:0;background:#c8ced8;border-radius:24px;cursor:pointer;transition:.15s}.sw span::before{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.15s}.sw input:checked+span{background:var(--ok)}.sw input:checked+span::before{transform:translateX(-18px)}.sw input:focus-visible+span{outline:3px solid var(--gd)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;border-bottom:1.5px solid var(--ln)}.tabs button{border:0;background:none;padding:9px 14px;font-weight:800;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1.5px}.tabs button[aria-selected=true]{color:var(--nv);border-color:var(--gd)}
+.dlg{position:fixed;inset:0;background:#0008;z-index:70;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:30px 12px}.dlg.on{display:flex}
+.box{background:#fff;border-radius:20px;max-width:900px;width:100%;padding:20px 22px;position:relative;animation:fade .18s}.box .x{position:absolute;left:12px;top:10px;border:0;background:var(--pn);border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:18px}
+.kv{display:grid;grid-template-columns:minmax(120px,30%) 1fr;gap:4px 12px;font-size:14px}.kv dt{font-weight:800;color:var(--mut)}.kv dd{margin:0}
+.steps{display:flex;flex-wrap:wrap;margin:12px 0}.steps div{flex:1 1 120px;text-align:center;font-size:12.5px;font-weight:700;padding:8px 6px;border-top:5px solid var(--ln);color:var(--mut)}.steps .d{border-color:var(--ok);color:var(--ok)}.steps .c{border-color:var(--gd);color:var(--ink)}.steps .x{border-color:var(--rd);color:var(--rd)}
+.tl{border-right:3px solid var(--ln);padding-right:14px;margin:8px 0}.tl div{position:relative;margin-bottom:10px;font-size:13.5px}.tl div::before{content:"";position:absolute;right:-21px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--gd)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+textarea.cm{width:100%;border:1.5px solid var(--ln);border-radius:12px;padding:8px 12px;min-height:64px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--nv);color:#fff;padding:11px 18px;border-radius:14px;z-index:90;font-weight:700;transition:.2s;pointer-events:none;box-shadow:var(--sh);max-width:92vw}.toast.on{opacity:1;transform:translateX(-50%)}
+.gauge{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.gauge svg{width:150px;height:150px;flex:none}.gauge .lg2{display:grid;gap:4px;font-size:13.5px}.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-left:6px;vertical-align:middle}
+.alert{border-right:5px solid var(--rd);background:var(--rb);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:14px}.alert.w{border-color:var(--gd);background:var(--wb)}.alert.i{border-color:var(--bl);background:var(--ib)}
+.mb{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:10px}.mb div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;font-weight:700}.mb i{display:block;width:100%;max-width:46px;background:var(--bl);border-radius:8px 8px 0 0}
+.rk td:first-child{font-weight:800;color:var(--gd);width:34px;text-align:center}
+.ind td:first-child{font-weight:800;white-space:nowrap}
+.pm td,.pm th{text-align:center}.pm td:first-child{min-width:170px}.pm td:first-child,.pm th:first-child{text-align:right}
+.mail{border:1.5px solid var(--ln);border-radius:14px;background:#fff;overflow:hidden}.mail .mh{background:var(--pn);padding:8px 12px;font-size:13px}.mail .mb2{padding:10px 12px;white-space:pre-line;font-size:14px}
+#pa{display:none}@media print{body>*:not(#pa){display:none!important}#pa{display:block}@page{size:A4;margin:12mm}}
+.lt{font-size:14px;line-height:1.8}.lt .lh2{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--nv);padding-bottom:6px}.lt .lh2 img{width:70px}.lt h2{text-align:center;margin:14px 0}.lt table{font-size:13px}.lt th{background:#263240!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+[hidden]{display:none!important}
+.slider{position:relative;height:min(78vh,620px);min-height:440px;overflow:hidden;background:var(--nv)}.slides{position:absolute;inset:0}.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.06);transition:opacity 1s ease,transform 7s ease}.slide.on{opacity:1;transform:scale(1)}
+.sl-ov{position:absolute;inset:0;background:linear-gradient(270deg,#263240f0 0%,#263240b8 42%,#26324000 80%);display:flex;align-items:center;color:#fff}.sl-ov h1{font-size:clamp(30px,4.6vw,56px);margin:12px 0 10px;max-width:16ch;text-shadow:0 2px 12px #0005}.sl-ov h1 span{background:linear-gradient(transparent 64%,var(--gd) 64%)}.sl-ov p{max-width:54ch;font-size:17px;opacity:.95;margin:0 0 18px}.sl-ov .k{background:#ffffff22;border-color:#ffffff44;color:#fff}
+.sl-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:#ffffffd9;color:var(--nv);font-size:28px;line-height:1;cursor:pointer;z-index:3}.sl-nav.prev{right:14px}.sl-nav.next{left:14px}
+.sl-dots{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:3}.sl-dots button{width:12px;height:12px;border-radius:12px;border:0;background:#ffffff80;cursor:pointer;transition:width .3s}.sl-dots button[aria-selected=true]{width:34px;background:var(--gd)}
+.cband{background:var(--nv);padding:22px 0;color:#fff}.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:760px){.cgrid{grid-template-columns:repeat(2,1fr)}}.cn{text-align:center;border-inline-start:3px solid var(--gd);padding:6px}.cn b{display:block;font-size:clamp(30px,4vw,44px);font-weight:800;color:var(--gd);font-variant-numeric:tabular-nums}.cn span{font-weight:700}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px}@media(max-width:900px){.ab{grid-template-columns:1fr}}.ab .vm{display:grid;gap:10px}.ab .vm div{border-radius:16px;padding:14px 16px;color:#fff}.ab .vm b{display:block;font-size:17px;margin-bottom:4px}.ab ol{margin:0;padding-inline-start:20px;display:grid;gap:6px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}.plat{background:#fff;border:1.5px solid var(--ln);border-radius:18px;padding:16px 12px;text-align:center;text-decoration:none;color:var(--ink);display:grid;justify-items:center;gap:8px;transition:transform .15s,box-shadow .15s}.plat:hover{transform:translateY(-3px);box-shadow:var(--sh)}.plat img{width:64px;height:64px}.plat b{font-size:15px}.plat span{font-size:12.5px;color:var(--bl);font-weight:700}
+.snews{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.sn{border-radius:18px;overflow:hidden;background:#fff;border:1.5px solid var(--ln);text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s}.sn:hover{box-shadow:var(--sh);transform:translateY(-2px)}.sn img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}.sn div{padding:12px 14px;display:grid;gap:4px}.sn b{font-size:15.5px;line-height:1.5}.sn .note{font-weight:700;color:var(--gd)}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:760px){.gal{grid-template-columns:repeat(2,1fr)}}.gal button{border:0;padding:0;border-radius:14px;overflow:hidden;cursor:zoom-in;aspect-ratio:3/2}.gal img{width:100%;height:100%;object-fit:cover;transition:transform .3s}.gal button:hover img{transform:scale(1.06)}
+.gacc details{background:#fff;border:1.5px solid var(--ln);border-radius:14px;margin-bottom:8px}.gacc summary{padding:12px 16px;font-weight:800;cursor:pointer;display:flex;justify-content:space-between;gap:10px}.gacc summary span{color:var(--mut);font-weight:700;font-size:13px}.gacc .fl2{padding:0 16px 12px;display:grid;gap:6px}.gacc a{display:flex;gap:8px;align-items:center;text-decoration:none;font-weight:700;padding:8px 10px;border-radius:10px;background:var(--pn)}.gacc a:hover{background:var(--ib)}
+.ucard{background:#fff;border:1.5px solid var(--ln);border-radius:18px;padding:16px;display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink)}.ucard .ux{width:54px;height:54px;border-radius:14px;background:var(--bl);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.lbx{position:fixed;inset:0;background:#000d;z-index:85;display:none;align-items:center;justify-content:center;padding:20px}.lbx.on{display:flex}.lbx img{max-width:96vw;max-height:88vh;border-radius:12px}.lbx button{position:absolute;top:14px;left:14px;width:42px;height:42px;border-radius:50%;border:0;font-size:22px;cursor:pointer}
+.rc2{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.rcard{background:#fff;border:1.5px solid var(--ln);border-top:5px solid var(--gd);border-radius:16px;padding:12px 14px;display:grid;gap:6px}.rcard b.c{font-size:28px}.rcard .mem{display:flex;flex-wrap:wrap;gap:4px}.rcard .mem span{background:var(--pn);border-radius:10px;padding:1px 8px;font-size:12.5px}
+.bulk textarea{width:100%;min-height:160px;border:1.5px solid var(--ln);border-radius:12px;padding:10px 12px;font-family:inherit;direction:rtl}
+.sbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.chips{display:flex;gap:6px;background:var(--pn);padding:4px;border-radius:22px}.chips button{border:0;background:none;border-radius:18px;padding:6px 14px;font-weight:800;cursor:pointer;color:var(--mut)}.chips button[aria-pressed=true]{background:var(--nv);color:#fff}
+.fchip{display:inline-flex;gap:8px;align-items:center;background:var(--wb);color:var(--wt);border-radius:20px;padding:4px 6px 4px 12px;font-size:13.5px}.fchip button{border:0;background:#fff;border-radius:50%;width:24px;height:24px;cursor:pointer;font-weight:800}
+.kx .kpi b{font-size:34px;font-variant-numeric:tabular-nums}
+.dn{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.dn svg{width:170px;height:170px;flex:none}.dn .seg{cursor:pointer;transition:stroke-width .15s}.dn .seg:hover,.dn .seg:focus{stroke-width:26;outline:none}
+.lgd{list-style:none;margin:0;padding:0;display:grid;gap:4px;flex:1;min-width:140px}.lgd button{width:100%;display:flex;align-items:center;gap:8px;border:1.5px solid transparent;background:none;border-radius:10px;padding:4px 8px;cursor:pointer;font-weight:700;text-align:right}.lgd button:hover,.lgd button.on{border-color:var(--ln);background:var(--pn)}.lgd i{width:12px;height:12px;border-radius:3px;flex:none}.lgd b{margin-inline-start:auto}
+.ib{display:grid;grid-template-columns:minmax(90px,40%) 1fr auto;gap:8px;align-items:center;font-size:13.5px;width:100%;border:0;background:none;padding:5px 6px;border-radius:10px;cursor:pointer;text-align:right;font-weight:700;color:var(--ink)}.ib:hover,.ib.on{background:var(--pn)}.ib .t{height:14px;background:#eef0f4;border-radius:8px;overflow:hidden;display:block}.ib .t i{display:block;height:100%;width:0;background:var(--bl);border-radius:8px;transition:width .8s cubic-bezier(.2,.8,.2,1)}.ib .t i.g{background:var(--gd)}.ib.on .t i{background:var(--rd)}
+.tr{width:100%;height:auto}.tr .ln{stroke-dasharray:2000;stroke-dashoffset:2000;animation:draw 1.2s ease forwards}@keyframes draw{to{stroke-dashoffset:0}}.tr circle{cursor:pointer}.tr circle:hover{r:8}
+.hm{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}.hmc{border:0;border-radius:12px;padding:10px 6px;color:#fff;cursor:pointer;display:grid;gap:2px;transition:transform .12s}.hmc:hover{transform:scale(1.05)}.hmc b{font-size:15px}.hmc span{font-size:12px;opacity:.9}.hmc.ok{background:#1e7a3c}.hmc.w{background:#DB982D}.hmc.r{background:#E5022F}
+.tip{position:fixed;z-index:95;background:var(--nv);color:#fff;font-size:13px;font-weight:700;padding:6px 10px;border-radius:10px;transform:translate(-50%,-100%);pointer-events:none;opacity:0;transition:opacity .12s;max-width:280px;text-align:center}.tip.on{opacity:1}
+.apb{position:fixed;left:16px;bottom:16px;z-index:80;width:48px;height:48px;border-radius:50%;border:0;background:var(--gd);color:#fff;box-shadow:var(--sh);cursor:pointer;display:grid;place-items:center}
+.app{position:fixed;left:16px;bottom:74px;z-index:80;width:260px;background:#fff;border:1.5px solid var(--ln);border-radius:18px;box-shadow:var(--sh);padding:12px 14px;display:none}.app.on{display:block}.app h4{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.app .row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--ln);font-weight:700;font-size:14px}.app .fs{display:flex;gap:6px;align-items:center}.app .fs button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--ln);background:#fff;font-weight:800;cursor:pointer}
+body.hc{--ink:#000;--mut:#1a1a1a;--ln:#444;--nv:#000;--gd:#8a5a00;--bl:#0b3a8f;--ok:#0b5a24}body.hc .side{background:#000}body.hc .note{color:#1a1a1a}body.ni img:not([data-lg]){visibility:hidden}
+.guestbar{display:flex;gap:8px;align-items:center}
+.guide{border:1.5px solid var(--ln);border-right:5px solid var(--gd);border-radius:14px;background:#fffdf8;margin:-4px 0 16px}.guide summary{cursor:pointer;padding:10px 14px;font-weight:800;display:flex;gap:8px;align-items:center;list-style:none}.guide summary::-webkit-details-marker{display:none}.guide summary::after{content:"▾";margin-inline-start:auto;color:var(--gd)}.guide[open] summary::after{content:"▴"}
+.gb{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;padding:0 14px 14px}@media(max-width:800px){.gb{grid-template-columns:1fr}}.gb ol{margin:0;padding-inline-start:20px;display:grid;gap:5px;font-size:14px}.gex{background:#fff;border:1.5px dashed var(--gd);border-radius:12px;padding:10px 12px}.gex b{color:var(--wt);font-size:13px}.gex p{margin:4px 0 0;font-size:14px}
+.stp{display:flex;list-style:none;padding:0;margin:14px 0;gap:0;flex-wrap:wrap}.stp li{flex:1 1 110px;text-align:center;font-size:12.5px;font-weight:700;color:var(--mut);position:relative;padding-top:34px}.stp li span{position:absolute;top:0;right:50%;transform:translateX(50%);width:28px;height:28px;border-radius:50%;background:var(--pn);display:grid;place-items:center;font-weight:800;border:2px solid var(--ln);z-index:1}
+.stp li::before{content:"";position:absolute;top:13px;right:50%;left:-50%;height:3px;background:var(--ln)}.stp li:last-child::before{display:none}.stp li.d{color:var(--ok)}.stp li.d span{background:var(--ok);border-color:var(--ok);color:#fff}.stp li.d::before{background:var(--ok)}.stp li.c{color:var(--ink)}.stp li.c span{background:var(--gd);border-color:var(--gd);color:#fff;box-shadow:0 0 0 5px #db982d33}.stp li.f span{background:var(--ok)}
+.kb{display:grid;grid-template-columns:repeat(6,minmax(210px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px}.kc{background:var(--pn);border-radius:16px;padding:10px;min-height:200px}.kc h4{font-size:14px;margin:2px 4px 10px;display:flex;justify-content:space-between;gap:6px}.kc.ok{background:var(--okb)}
+.rc{background:#fff;border:1.5px solid var(--ln);border-radius:14px;padding:10px 12px;margin-bottom:8px;cursor:pointer;display:grid;gap:6px;transition:box-shadow .15s,transform .15s}.rc:hover{box-shadow:var(--sh);transform:translateY(-2px)}.rc h4{font-size:14.5px;line-height:1.45}.rc.done{border-color:#bfe3c9}
+.pg{height:8px;background:var(--pn);border-radius:8px;overflow:hidden}.pg i{display:block;height:100%;background:linear-gradient(90deg,var(--gd),var(--ok));border-radius:8px;transition:width .5s}
+.seg{display:flex;gap:6px;margin-bottom:8px}.seg label{flex:1;border:1.5px solid var(--ln);border-radius:10px;padding:6px 10px;font-weight:700;font-size:14px;cursor:pointer;display:flex;gap:6px;align-items:center}.seg label:has(input:checked){border-color:var(--bl);background:var(--ib)}
+.trk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:center;background:#fff;border:1.5px solid var(--ln);border-radius:20px;padding:16px 18px;margin-bottom:16px}@media(max-width:800px){.trk{grid-template-columns:1fr}}
+.tsum{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tsum div{border-radius:14px;padding:10px 12px;background:var(--pn)}.tsum b{display:block;font-size:26px}.tsum span{font-weight:700;font-size:13.5px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.tc{background:#fff;border:1.5px solid var(--ln);border-top:6px solid var(--rd);border-radius:18px;padding:14px 16px;display:grid;gap:8px}.tc.w{border-top-color:var(--gd)}.tc.ok{border-top-color:var(--ok)}.tc h3{font-size:16px}.tc .code{font-size:18px;color:var(--nv)}
+.ti{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;border-top:1px dashed var(--ln);padding-top:6px;font-size:13.5px}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:16px}.howto div{background:#fff;border:1.5px solid var(--ln);border-radius:16px;padding:12px 14px;position:relative}.howto b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gd);color:#fff;margin-bottom:6px}.howto h4{font-size:15px}.howto p{margin:4px 0 0;font-size:13.5px;color:var(--mut)}
+.ltabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--pn);border-radius:14px;padding:4px}.ltabs button{border:0;background:transparent;border-radius:11px;padding:9px 6px;font-weight:800;cursor:pointer;color:var(--mut);font-size:13.5px}.ltabs button[aria-selected=true]{background:#fff;color:var(--nv);box-shadow:var(--sh)}
+.mech{background:var(--ib);border-radius:14px;padding:10px 14px;font-size:14px}.mech ol{margin:6px 0 0;padding-inline-start:20px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+<symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l-5-5 5-5M5 12h11"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+</defs></svg>
+
+<!-- ================= PUBLIC PORTAL ================= -->
+<div id="portal">
+<header class="ph"><div class="bar"></div><div class="wrap">
+<a class="brand" href="#p-top"><span class="lgs"><img alt="شعار وزارة التعليم العالي" data-lg="L1" src="data:,"><img alt="شعار جامعة وارث الأنبياء" data-lg="L2" src="data:,"><img alt="شعار العتبة الحسينية المقدسة" data-lg="L3" src="data:,"></span><span><b>منصة وارث للشؤون العلمية</b><small>جامعة وارث الأنبياء (ع)</small></span></a>
+<nav class="pnav" aria-label="الموقع العام"><a href="#p-about">عن القسم</a><a href="#p-stats">الإحصاءات</a><a href="#p-track">متابعة الاعتماد</a><a href="#p-services">الخدمات</a><a href="#p-experts">دليل الخبرات</a><a href="#p-snews">النشاطات</a><a href="#p-guides">التعليمات</a></nav>
+<button class="btn g" id="goLogin"><svg class="ic"><use href="#i-out"/></svg>تسجيل الدخول</button></div></header>
+<main id="p-top">
+<section class="slider" aria-roledescription="عرض شرائح" aria-label="الشؤون العلمية"><div class="slides" id="slides"></div>
+<div class="sl-ov"><div class="wrap"><span class="k"><span class="dot" style="background:var(--gd)"></span>جامعة وارث الأنبياء (ع) · الشؤون العلمية</span><h1 id="slT"></h1><p id="hS"></p>
+<div class="acts"><button class="btn g" data-browse>تصفّح المنصة (صفحة الزائر)</button><button class="btn" data-go-login>تقديم طلب إلكتروني</button><a class="btn o" href="#p-experts" style="background:#fff">اطلب خبيراً أو استشارة</a></div></div></div>
+<button class="sl-nav prev" id="slP" aria-label="الشريحة السابقة">›</button><button class="sl-nav next" id="slN" aria-label="الشريحة التالية">‹</button><div class="sl-dots" id="slD" role="tablist"></div></section>
+<section class="cband"><div class="wrap"><div class="cgrid" id="cBand"></div><p class="note" style="text-align:center;margin:8px 0 0">أرقام الشؤون العلمية كما تنشرها صفحة القسم على موقع الجامعة · <span id="hK" hidden></span></p></div></section>
+<section class="sec" id="p-about"><div class="wrap"><div class="sh"><h2>عن الشؤون العلمية</h2><a class="note" href="https://uowa.edu.iq/arabic/scientific/about" target="_blank" rel="noopener">المصدر: موقع الجامعة</a></div><div class="ab" id="pAbout"></div></div></section>
+<section class="sec grid-bg" id="p-platforms"><div class="wrap"><div class="sh"><h2>الخدمات والمنصات العلمية</h2></div><div class="pgrid" id="pPlat"></div>
+<div class="sh mt" style="margin-top:28px"><h2>الوحدات البحثية</h2></div><div class="grid" id="pUnits"></div></div></section>
+<section class="sec" id="p-snews"><div class="wrap"><div class="sh"><h2>أخبار ونشاطات الشؤون العلمية</h2><a class="btn o s" href="https://uowa.edu.iq/arabic/scientific/news/" target="_blank" rel="noopener">كل الأخبار على موقع الجامعة</a></div><div class="snews" id="pSNews"></div>
+<div class="sh" style="margin-top:28px"><h2>معرض الصور</h2></div><div class="gal" id="pGal"></div></div></section>
+<section class="sec grid-bg" id="p-guides"><div class="wrap"><div class="sh"><h2>التعليمات والأدلة</h2><a class="btn o s" href="https://uowa.edu.iq/arabic/scientific/category/guidelines/" target="_blank" rel="noopener">المزيد على موقع الجامعة</a></div><div class="gacc" id="pGuides"></div></div></section>
+<section class="sec" id="p-stats"><div class="wrap"><div class="sh"><h2>الإحصاءات التفاعلية</h2><span class="note">مفتوحة للجميع وتتحدّث تلقائياً</span></div><div class="stx"></div></div></section>
+<section class="sec grid-bg" id="p-services"><div class="wrap"><div class="sh"><h2>الخدمات الإلكترونية</h2><span class="note">التقديم ببريدك الشخصي أو بريد جهتك</span></div>
+<div class="howto"><div><b>1</b><h4>سجّل الدخول</h4><p>ببريدك الشخصي أو المؤسسي، وسيصلك رمز تحقق. منتسبو الجامعة ببريد ‎@uowa.edu.iq.</p></div><div><b>2</b><h4>اختر الخدمة واملأ النموذج</h4><p>ارفع المستندات المطلوبة. كل خدمة فيها مثال مقترح للتعبئة.</p></div><div><b>3</b><h4>تابع الموافقات</h4><p>يمر طلبك على الجهات المختصة، وتصلك رسالة عند كل إجراء.</p></div><div><b>4</b><h4>استلم الكتاب الإلكتروني</h4><p>عند الاعتماد النهائي يصدر كتاب برقم ورمز تحقق، ويُفعَّل في سجلات الجامعة.</p></div></div><div class="grid" id="pSvc"></div></div></section>
+<section class="sec grid-bg" id="p-track"><div class="wrap"><div class="sh"><h2>متابعة الاعتماد المؤسسي – مؤشرات الشؤون العلمية</h2><span class="note">تتحدّث تلقائياً عند اكتمال كل مصادقة</span></div><div class="trk" id="trK"></div><div class="tgrid" id="trG"></div></div></section>
+<section class="sec" id="p-experts"><div class="wrap"><div class="sh"><h2>دليل خبرات الجامعة وخدماتها البحثية والاستشارية</h2><span class="note" id="pExN"></span></div>
+<div class="flt"><input type="search" id="pEq" placeholder="ابحث بالاسم أو التخصص أو الخدمة" aria-label="بحث في الخبرات"><select id="pEc" aria-label="الكلية"><option value="">كل الكليات</option></select></div><div class="grid" id="pEx"></div><div style="text-align:center;margin-top:14px"><button class="btn o" id="pExMore" hidden>عرض كل الخبراء</button></div></div></section>
+
+<section class="sec grid-bg" id="p-news"><div class="wrap"><div class="sh"><h2>الأخبار والإعلانات</h2></div><div class="news" id="pNews"></div></div></section>
+<section class="sec" id="p-policies"><div class="wrap"><div class="sh"><h2>السياسات والتعليمات والأدلة</h2></div><div class="grid" id="pPol"></div></div></section>
+<section class="sec faq" id="p-faq"><div class="wrap"><div class="sh"><h2>الأسئلة الشائعة</h2></div><div id="pFaq"></div></div></section>
+</main>
+<footer class="pf"><div class="wrap"><div><h4>جامعة وارث الأنبياء (ع)</h4>كربلاء المقدسة – طريق كربلاء/بغداد</div><div><h4>قسم الشؤون العلمية</h4><span id="pC"></span></div><div><h4>روابط</h4><a href="https://uowa.edu.iq" target="_blank" rel="noopener">موقع الجامعة</a><br><a href="#p-faq">الأسئلة الشائعة</a></div></div><div class="bar"></div></footer>
+</div>
+
+<!-- ================= LOGIN ================= -->
+<div id="login" class="grid-bg" hidden><div class="lbox"><div class="bar"></div>
+<div class="lh"><div class="lgs" style="justify-content:center;margin-bottom:10px"><img alt="" data-lg="L1" src="data:,"><img alt="" data-lg="L2" src="data:,"><img alt="" data-lg="L3" src="data:,"></div><h2 style="font-size:22px">تسجيل الدخول</h2><p class="note" style="margin:4px 0 0">منصة وارث للشؤون العلمية</p></div>
+<div class="lb" id="lStep1">
+<div class="ltabs" role="tablist"><button role="tab" data-lt="in" aria-selected="true">الإدارة الداخلية للجامعة</button><button role="tab" data-lt="ap" aria-selected="false">تقديم الطلبات</button></div>
+<div id="lpIn" class="lb" style="padding:0"><p class="note" style="margin:0">لمنتسبي الجامعة فقط: الدخول حصراً ببريد جامعة وارث الأنبياء ‎@uowa.edu.iq.</p>
+<button class="btn gbtn" id="gSSO"><svg class="ic" viewBox="0 0 24 24" style="stroke:none"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z"/></svg>الدخول بحساب الجامعة (Google Workspace)</button>
+<div class="or">أو برمز تحقق إلى بريدك الجامعي</div>
+<label style="font-weight:700;font-size:14px;display:grid;gap:4px">البريد الجامعي<input class="inp" id="lEmail" type="email" dir="ltr" placeholder="name@uowa.edu.iq" autocomplete="email"></label>
+<button class="btn" id="lSend">إرسال رمز التحقق</button></div>
+<div id="lpAp" class="lb" style="padding:0" hidden><p class="note" style="margin:0">للأفراد والجهات المستفيدة: بريدك الشخصي أو بريد جهتك الرسمي.</p>
+<label style="font-weight:700;font-size:14px;display:grid;gap:4px">الاسم أو اسم الجهة<input class="inp" id="aName" placeholder="مثال: دائرة صحة كربلاء"></label>
+<label style="font-weight:700;font-size:14px;display:grid;gap:4px">نوع مقدم الطلب<select class="inp" id="aType"><option>جهة حكومية</option><option>شركة أو قطاع خاص</option><option>جامعة أو مؤسسة بحثية</option><option>منظمة مجتمع مدني</option><option>فرد / باحث مستقل</option></select></label>
+<label style="font-weight:700;font-size:14px;display:grid;gap:4px">البريد الإلكتروني<input class="inp" id="aEmail" type="email" dir="ltr" placeholder="name@example.com" autocomplete="email"></label>
+<button class="btn g" id="aSend">إرسال رمز التحقق</button></div>
+<p class="note" id="lErr" role="alert" style="color:var(--rd)"></p>
+<div><p class="note" style="margin:0 0 6px">حسابات العرض <span class="demo">نسخة نموذجية</span></p><div class="qk" id="qk"></div></div>
+<button class="btn ghost s" id="lBack">العودة إلى الموقع العام</button></div>
+<div class="lb" id="lStep2" hidden><p style="margin:0;text-align:center">أدخل الرمز المرسل إلى<br><b dir="ltr" id="lTo"></b></p>
+<div class="otp" id="otp">${OTP}</div><button class="btn g" id="lVerify">تحقق ودخول</button>
+<div class="mail" id="lMail"></div><button class="btn ghost s" id="lRe">تغيير البريد</button></div>
+</div></div>
+
+<!-- ================= APP ================= -->
+<div id="app" hidden>
+<aside class="side" id="side" aria-label="القائمة الرئيسية"><div class="sb"><img alt="" data-lg="L2" src="data:,"><div><b>منصة وارث<br>للشؤون العلمية</b><small id="sbRole"></small></div></div>
+<nav id="snav"></nav><div class="sf">جامعة وارث الأنبياء (ع) · قسم الشؤون العلمية<br>نسخة نموذجية للعرض</div></aside>
+<div class="scrim" id="scrim"></div>
+<div class="main">
+<header class="topb"><button class="iconbtn burger" id="burger" aria-label="القائمة"><svg class="ic"><use href="#i-menu"/></svg></button>
+<div class="srch"><svg class="ic"><use href="#i-search"/></svg><input id="gq" type="search" placeholder="ابحث عن طلب أو خدمة أو خبير أو مستخدم…" aria-label="بحث عام"><div class="sres" id="sres"></div></div>
+<span style="margin-inline-start:auto"></span>
+<div class="guestbar" id="gBar" hidden><span class="st n">تصفّح عام</span><button class="btn g s" id="gLogin">تسجيل الدخول</button></div><div style="position:relative" id="bellW"><button class="iconbtn" id="bell" aria-label="الإشعارات" aria-haspopup="true"><svg class="ic"><use href="#i-bell"/></svg><span class="n" id="bellN" hidden></span></button>
+<div class="npanel" id="np" role="menu"><div class="nh"><b>الإشعارات</b><button class="btn ghost s" id="readAll">تعليم الكل كمقروء</button></div><div class="nl" id="nl"></div><div style="padding:8px 14px"><a href="#notifs" class="btn o s" style="width:100%">كل الإشعارات</a></div></div></div>
+<div class="user" id="user" tabindex="0" role="button" aria-haspopup="true"><div class="av" id="uAv"></div><div><b id="uName"></b><small id="uRole"></small></div>
+<div class="menu" id="umenu"><div style="padding:12px 14px;border-bottom:1px solid var(--ln)"><b id="uName2"></b><div class="note" dir="ltr" style="text-align:right" id="uMail"></div></div>
+<a href="#profile"><svg class="ic"><use href="#i-cog"/></svg>حسابي وتفضيلات الإشعار</a><a href="#portal" id="toPortal"><svg class="ic"><use href="#i-globe"/></svg>الموقع العام</a><button id="logout"><svg class="ic"><use href="#i-out"/></svg>تسجيل الخروج</button></div></div>
+</header>
+<main class="content" id="content">
+<section class="view" id="v-my"><div class="vh"><div><div class="crumb">لوحتي</div><h2 id="myT"></h2><p class="note" id="myD" style="margin:4px 0 0"></p></div><div class="acts" id="myA"></div></div><div data-g="my"></div><div id="myB"></div></section>
+<section class="view" id="v-services"><div class="vh"><div><div class="crumb">الخدمات</div><h2>الخدمات الإلكترونية</h2></div><span class="note" id="svcN"></span></div><div data-g="services"></div>
+<div class="flt"><input id="sq" type="search" placeholder="ابحث باسم الخدمة أو المؤشر" aria-label="بحث في الخدمات"></div><div class="grid" id="svcG"></div><div id="formWrap" class="mt"></div></section>
+<section class="view" id="v-mine"><div class="vh"><div><div class="crumb">الخدمات</div><h2>طلباتي</h2></div></div><div data-g="mine"></div><div id="mineT"></div></section>
+<section class="view" id="v-inbox"><div class="vh"><div><div class="crumb">الموافقات</div><h2>صندوق الموافقات</h2></div><span class="note" id="inN"></span></div><div data-g="inbox"></div><div id="inT"></div></section>
+<section class="view" id="v-dash"><div class="vh"><div><div class="crumb">المؤشرات</div><h2>المؤشرات العامة</h2></div><span class="note">تُحتسب تلقائياً من الطلبات والسجلات</span></div><div data-g="dash"></div><div id="dashB"></div></section>
+<section class="view" id="v-registers"><div class="vh"><div><div class="crumb">السجلات</div><h2>السجلات البحثية</h2></div><span class="note">تتحدّث تلقائياً عند اعتماد الطلبات</span></div><div data-g="registers"></div><div id="regs"></div></section>
+<section class="view" id="v-experts"><div class="vh"><div><div class="crumb">الخبرات</div><h2>دليل الخبرات والخدمات</h2></div><span class="note" id="exN"></span></div><div data-g="experts"></div>
+<div class="flt"><input id="eq" type="search" placeholder="ابحث بالاسم أو التخصص أو الخدمة" aria-label="بحث في الخبرات"><select id="ec" aria-label="الكلية"><option value="">كل الكليات</option></select></div><div class="grid" id="exG"></div></section>
+<section class="view" id="v-policies"><div class="vh"><div><div class="crumb">السياسات</div><h2>السياسات والتعليمات والأدلة</h2></div></div><div data-g="policies"></div><div class="grid" id="polG"></div></section>
+<section class="view" id="v-ratif"><div class="vh"><div><div class="crumb">المتابعة</div><h2>متابعة المصادقات والمطابقة</h2></div><a class="btn o s" href="#p-track">معاينة لوحة المتابعة العامة</a></div><div data-g="ratif"></div><div id="ratB"></div></section>
+<section class="view" id="v-cms"><div class="vh"><div><div class="crumb">الإدارة</div><h2>إدارة المحتوى</h2></div><span class="note">ما يُنشر هنا يظهر فوراً في الموقع العام</span></div><div data-g="cms"></div>
+<div class="tabs" role="tablist" id="cmsTabs"><button role="tab" data-t="news" aria-selected="true">الأخبار والإعلانات</button><button role="tab" data-t="hero">الواجهة الرئيسية</button><button role="tab" data-t="experts">دليل الخبرات</button><button role="tab" data-t="pol">السياسات</button><button role="tab" data-t="faq">الأسئلة الشائعة</button><button role="tab" data-t="svc">نصوص الخدمات</button></div><div id="cmsB"></div></section>
+<section class="view" id="v-users"><div class="vh"><div><div class="crumb">الإدارة</div><h2>المستخدمون والصلاحيات</h2></div><div class="acts"><button class="btn g" id="newU"><svg class="ic"><use href="#i-plus"/></svg>إنشاء حساب</button></div></div><div data-g="users"></div>
+<div class="tabs" role="tablist" id="usrTabs"><button role="tab" data-t="dist" aria-selected="true">توزيع الحسابات</button><button role="tab" data-t="list" aria-selected="false">كل الحسابات</button><button role="tab" data-t="bulk" aria-selected="false">إضافة دفعة حسابات</button><button role="tab" data-t="perm" aria-selected="false">مصفوفة الصلاحيات</button></div><div id="usrB"></div></section>
+<section class="view" id="v-notifs"><div class="vh"><div><div class="crumb">الإشعارات</div><h2>الإشعارات والبريد</h2></div></div><div data-g="notifs"></div>
+<div class="tabs" role="tablist" id="ntTabs"><button role="tab" data-t="in" aria-selected="true">إشعاراتي</button><button role="tab" data-t="out">البريد الصادر</button><button role="tab" data-t="tpl">قوالب البريد</button></div><div id="ntB"></div></section>
+<section class="view" id="v-admin"><div class="vh"><div><div class="crumb">الإدارة</div><h2>الإعدادات ومسارات الموافقة</h2></div></div><div data-g="admin"></div>
+<div class="tabs" role="tablist" id="admTabs"><button role="tab" data-t="wf" aria-selected="true">مسارات الموافقة</button><button role="tab" data-t="aud">سجل التدقيق</button><button role="tab" data-t="dat">البيانات والنسخ الاحتياطي</button></div><div id="adm"></div></section>
+<section class="view" id="v-profile"><div class="vh"><div><div class="crumb">حسابي</div><h2>حسابي وتفضيلات الإشعار</h2></div></div><div data-g="profile"></div><div id="profB"></div></section>
+</main></div></div>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="box"><button class="x" aria-label="إغلاق" id="dx">×</button><div id="db"></div></div></div>
+<button class="apb" id="apBtn" aria-label="التخصيص والمظهر" title="التخصيص والمظهر"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 3a9 9 0 0 1 0 18" fill="currentColor"/></svg></button>
+<div class="app" id="apP" role="dialog" aria-label="التخصيص والمظهر"><h4>التخصيص والمظهر <button class="btn ghost s" id="apX" aria-label="إغلاق">×</button></h4>
+<div class="row"><span>حجم الخط</span><span class="fs"><button id="apDn" aria-label="تصغير">−</button><b id="apFs">16</b><button id="apUp" aria-label="تكبير">+</button></span></div>
+<label class="row"><span>التباين العالي</span><span class="sw"><input type="checkbox" id="apHc"><span></span></span></label>
+<label class="row"><span>إخفاء الصور</span><span class="sw"><input type="checkbox" id="apNi"><span></span></span></label>
+<div class="row"><button class="btn o s" id="apR" style="width:100%">إعادة الضبط</button></div></div>
+<div class="lbx" id="lb" role="dialog" aria-label="عرض الصورة"><button id="lbX" aria-label="إغلاق">×</button><img id="lbI" alt=""></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="pa"></div>
+<script>
+__JS__
+</script></body></html>
